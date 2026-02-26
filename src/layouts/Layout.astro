@@ -1,23 +1,51 @@
+---
+import '../styles/global.css';
+import LanguagePicker from '../components/LanguagePicker.vue';
+import { useTranslations } from '../i18n/utils';
+
+const lang = (Astro.currentLocale as 'zh' | 'en') || 'zh';
+const t = useTranslations(lang);
+
+const langMap = {
+  zh: 'zh-CN',
+  en: 'en-US',
+};
+---
+
 <!doctype html>
-<html lang="en">
+<html lang={langMap[lang]}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		
+		<!-- SEO Meta Tags -->
+		<meta name="description" content={t('meta.description')} />
+		<meta name="keywords" content={t('meta.keywords')} />
+		<meta name="author" content="loan.jokerscript.com" />
+		<meta name="robots" content="index, follow" />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://loan.jokerscript.com/" />
+		<meta property="og:title" content={t('meta.title')} />
+		<meta property="og:description" content={t('meta.description')} />
+		<meta property="og:site_name" content={t('meta.siteName')} />
+		
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content="https://loan.jokerscript.com/" />
+		<meta property="twitter:title" content={t('meta.title')} />
+		<meta property="twitter:description" content={t('meta.description')} />
+		
+		<!-- Canonical URL -->
+		<link rel="canonical" href="https://loan.jokerscript.com/" />
+		
+		<title>{t('meta.title')}</title>
 	</head>
 	<body>
 		<slot />
+		<LanguagePicker client:only="vue" />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

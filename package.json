@@ -6,9 +6,24 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy:dev": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "astro": "^5.17.1"
+    "@astrojs/vue": "^5.1.4",
+    "@tailwindcss/vite": "^4.2.1",
+    "astro": "^5.17.1",
+    "decimal.js": "^10.6.0",
+    "tailwindcss": "^4.2.1",
+    "vitest": "^4.0.18",
+    "vue": "^3.5.29",
+    "vue-i18n": "^11.2.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@astrojs/sitemap": "^3.7.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.68.1"
   }
 }
