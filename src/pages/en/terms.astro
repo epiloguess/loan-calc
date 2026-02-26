@@ -1,0 +1,79 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+
+const t = {
+  'terms.lastUpdated': 'Last updated: February 26, 2026',
+  'terms.title': 'Terms of Use',
+  'terms.service.title': '1. Service Description',
+  'terms.service.content': 'This Loan Early Repayment Calculator (hereinafter referred to as "the Service") is a free online tool designed to help users calculate interest savings from early loan repayment.',
+  'terms.disclaimer.title': '2. Disclaimer',
+  'terms.disclaimer.important': 'Important:',
+  'terms.disclaimer.intro': 'The calculation results provided by this calculator are for reference only and do not constitute financial, legal, or professional advice.',
+  'terms.disclaimer.items.1': 'Actual repayment amounts are subject to your loan contract with the bank and the bank\'s published data',
+  'terms.disclaimer.items.2': 'Different banks may have different loan products, interest rate policies, and early repayment regulations',
+  'terms.disclaimer.items.3': 'This calculator does not guarantee the accuracy of calculation results and is not liable for any losses resulting from the use of or reliance on the calculation results',
+  'terms.disclaimer.items.4': 'Before making any financial decisions, it is recommended to consult a professional financial advisor or your lending bank',
+  'terms.restrictions.title': '3. Usage Restrictions',
+  'terms.restrictions.intro': 'You agree that when using this service:',
+  'terms.restrictions.items.1': 'Do not use this service for any illegal purposes',
+  'terms.restrictions.items.2': 'Do not attempt to interfere with or disrupt the normal operation of this service',
+  'terms.restrictions.items.3': 'Do not provide false or misleading loan information',
+  'terms.ip.title': '4. Intellectual Property',
+  'terms.ip.content': 'The intellectual property rights of the code, design, content, etc. of this service belong to the owner. Unauthorized use for commercial purposes is prohibited.',
+  'terms.changes.title': '5. Service Changes',
+  'terms.changes.content': 'We reserve the right to modify, suspend, or terminate this service at any time without prior notice.',
+  'terms.contact.title': '6. Contact Information',
+  'terms.contact.content': 'If you have any questions or suggestions, please contact us through the website feedback feature.',
+};
+---
+
+<PageLayout>
+  <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">{t['terms.title']}</h1>
+  
+  <div class="prose prose-gray max-w-none">
+    <p class="text-gray-500 text-sm mb-6">{t['terms.lastUpdated']}</p>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['terms.service.title']}</h2>
+      <p class="text-gray-600">{t['terms.service.content']}</p>
+    </section>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['terms.disclaimer.title']}</h2>
+      <p class="text-gray-600 mb-3">
+        <strong>{t['terms.disclaimer.important']}</strong> {t['terms.disclaimer.intro']}
+      </p>
+      <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+        <li>{t['terms.disclaimer.items.1']}</li>
+        <li>{t['terms.disclaimer.items.2']}</li>
+        <li>{t['terms.disclaimer.items.3']}</li>
+        <li>{t['terms.disclaimer.items.4']}</li>
+      </ul>
+    </section>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['terms.restrictions.title']}</h2>
+      <p class="text-gray-600 mb-3">{t['terms.restrictions.intro']}</p>
+      <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+        <li>{t['terms.restrictions.items.1']}</li>
+        <li>{t['terms.restrictions.items.2']}</li>
+        <li>{t['terms.restrictions.items.3']}</li>
+      </ul>
+    </section>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['terms.ip.title']}</h2>
+      <p class="text-gray-600">{t['terms.ip.content']}</p>
+    </section>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['terms.changes.title']}</h2>
+      <p class="text-gray-600">{t['terms.changes.content']}</p>
+    </section>
+    
+    <section>
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['terms.contact.title']}</h2>
+      <p class="text-gray-600">{t['terms.contact.content']}</p>
+    </section>
+  </div>
+</PageLayout>

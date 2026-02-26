@@ -17,6 +17,24 @@ export const ui = {
 
     // 计算器标题
     'calculator.title': '💰 提前还款计算器',
+
+    // 关于页面
+    'about.title': '关于提前还款计算器',
+    'about.intro': '这是一个专业的贷款提前还款计算器，帮助您计算最优提前还款方案，节省利息支出。',
+    'about.features.title': '功能特点',
+    'about.features.1': '支持两种还款方式：等额本息、等额本金',
+    'about.features.2': '支持两种提前还款策略：月供不变缩短年限、期限不变减少月供',
+    'about.features.3': '支持自定义提前还款计划：首次还款期数、间隔期数、还款次数',
+    'about.features.4': '支持选择提前还款时点：月初扣款或月末扣款',
+    'about.features.5': '详细的每月还款明细表',
+    'about.features.6': 'URL 参数保存，方便分享和返回',
+    'about.algorithm.title': '计算原理',
+    'about.algorithm.intro': '本计算器采用标准的贷款计算公式，确保结果准确可靠。',
+    'about.algorithm.equalPI': '等额本息：每月还款额 = [贷款本金 × 月利率 × (1+ 月利率)^还款月数] ÷ [(1+ 月利率)^还款月数 - 1]',
+    'about.algorithm.equalP': '等额本金：每月还款本金 = 贷款本金 ÷ 还款月数，每月利息 = 剩余本金 × 月利率',
+    'about.algorithm.prepayment': '提前还款后，根据选择的策略重新计算剩余期数的还款计划。月初扣款会先扣除本金，再计算当月利息，因此可以节省部分利息。',
+    'about.disclaimer.title': '免责声明',
+    'about.disclaimer.content': '本计算器的计算结果仅供参考，实际还款金额以银行公布为准。不同银行的贷款产品和提前还款政策可能有所不同，请咨询您的贷款银行获取准确信息。',
     
     // 贷款信息
     'loan.info.title': '贷款信息',
@@ -94,6 +112,26 @@ export const ui = {
     // 警告
     'warning.negativeBalance': '警告：账户余额不足，请检查提前还款计划',
     'warning.overpaid': '警告：已超额还款',
+    'warning.insufficientBalance': '第{month}期提前还款：申请{requested}元，实际执行{actual}元（剩余本金不足）',
+
+    // 页脚
+    'footer.home': '计算器',
+    'footer.about': '关于',
+    'footer.privacy': '隐私政策',
+    'footer.terms': '使用条款',
+    'footer.rights': 'All rights reserved.',
+    'footer.disclaimer': '计算结果仅供参考，实际还款金额以银行公布为准',
+
+    // 分享
+    'share.title': '分享',
+    'share.copyLink': '复制链接',
+    'share.twitter': '分享到 Twitter',
+    'share.wechat': '分享到微信',
+
+    // 错误
+    'error.title': '出错了',
+    'error.message': '应用程序遇到错误，请刷新页面重试。',
+    'error.reload': '刷新页面',
   },
   en: {
     // 通用
@@ -104,6 +142,24 @@ export const ui = {
 
     // 计算器标题
     'calculator.title': '💰 Early Repayment Calculator',
+
+    // 关于页面
+    'about.title': 'About Early Repayment Calculator',
+    'about.intro': 'This is a professional loan early repayment calculator that helps you calculate the optimal early repayment plan and save interest expenses.',
+    'about.features.title': 'Features',
+    'about.features.1': 'Supports two repayment methods: Equal Principal & Interest, Equal Principal',
+    'about.features.2': 'Supports two early repayment strategies: Keep payment reduce term, Keep term reduce payment',
+    'about.features.3': 'Customizable early repayment plan: first month, interval, number of times',
+    'about.features.4': 'Choose payment timing: beginning or end of month',
+    'about.features.5': 'Detailed monthly repayment schedule',
+    'about.features.6': 'URL parameter saving for easy sharing and return',
+    'about.algorithm.title': 'Calculation Method',
+    'about.algorithm.intro': 'This calculator uses standard loan calculation formulas to ensure accurate and reliable results.',
+    'about.algorithm.equalPI': 'Equal Principal & Interest: Monthly Payment = [P × r × (1+r)^n] ÷ [(1+r)^n - 1], where P=principal, r=monthly rate, n=months',
+    'about.algorithm.equalP': 'Equal Principal: Monthly Principal = P ÷ n, Monthly Interest = Remaining Balance × r',
+    'about.algorithm.prepayment': 'After early repayment, the remaining payment schedule is recalculated based on the selected strategy. Payment at the beginning of the month deducts principal first, then calculates interest, thus saving some interest.',
+    'about.disclaimer.title': 'Disclaimer',
+    'about.disclaimer.content': 'The calculation results are for reference only. The actual repayment amount is subject to the bank\'s announcement. Different banks may have different loan products and early repayment policies. Please consult your lending bank for accurate information.',
     
     // 贷款信息
     'loan.info.title': 'Loan Information',
@@ -181,5 +237,25 @@ export const ui = {
     // 警告
     'warning.negativeBalance': 'Warning: Insufficient balance, please check early repayment plan',
     'warning.overpaid': 'Warning: Overpaid',
+    'warning.insufficientBalance': 'Month {month} early repayment: Requested {requested} yuan, executed {actual} yuan (insufficient balance)',
+
+    // 页脚
+    'footer.home': 'Calculator',
+    'footer.about': 'About',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms of Use',
+    'footer.rights': 'All rights reserved.',
+    'footer.disclaimer': 'Calculation results are for reference only, actual repayment amount is subject to bank announcement',
+
+    // 分享
+    'share.title': 'Share',
+    'share.copyLink': 'Copy Link',
+    'share.twitter': 'Share on Twitter',
+    'share.wechat': 'Share on WeChat',
+
+    // 错误
+    'error.title': 'Oops!',
+    'error.message': 'Something went wrong. Please refresh the page to try again.',
+    'error.reload': 'Refresh Page',
   },
 } as const;

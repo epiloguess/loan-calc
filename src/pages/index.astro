@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LoanCalculator from '../components/LoanCalculator.vue';
+import ErrorBoundary from '../components/ErrorBoundary.vue';
 ---
 
 <Layout>
-	<LoanCalculator client:only="vue" />
+	<ErrorBoundary client:only="vue">
+		<LoanCalculator client:only="vue" />
+	</ErrorBoundary>
 </Layout>

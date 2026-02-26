@@ -369,15 +369,17 @@ export function calculateLoan(params: LoanParams): CalcResult | null {
       // 月初提前还款：先扣本金，再算当月利息
       const requestedExtraPayment = nextRecord.amount
       const maxExtraPayment = balance
-      
+
       if (requestedExtraPayment.greaterThan(maxExtraPayment)) {
         extraPayment = maxExtraPayment
         const truncatedAmount = requestedExtraPayment.minus(extraPayment)
         if (truncatedAmount.greaterThan(0)) {
-          warnings.push(
-            `第${actualMonths}期提前还款：申请${roundToCurrency(requestedExtraPayment).toNumber()}元，` +
-            `实际执行${roundToCurrency(extraPayment).toNumber()}元（剩余本金不足）`
-          )
+          warnings.push(JSON.stringify({
+            type: 'insufficientBalance',
+            month: actualMonths,
+            requested: roundToCurrency(requestedExtraPayment).toNumber(),
+            actual: roundToCurrency(extraPayment).toNumber()
+          }))
         }
       } else {
         extraPayment = requestedExtraPayment
@@ -445,10 +447,12 @@ export function calculateLoan(params: LoanParams): CalcResult | null {
         extraPayment = maxExtraPayment
         const truncatedAmount = requestedExtraPayment.minus(extraPayment)
         if (truncatedAmount.greaterThan(0)) {
-          warnings.push(
-            `第${actualMonths}期提前还款：申请${roundToCurrency(requestedExtraPayment).toNumber()}元，` +
-            `实际执行${roundToCurrency(extraPayment).toNumber()}元（剩余本金不足）`
-          )
+          warnings.push(JSON.stringify({
+            type: 'insufficientBalance',
+            month: actualMonths,
+            requested: roundToCurrency(requestedExtraPayment).toNumber(),
+            actual: roundToCurrency(extraPayment).toNumber()
+          }))
         }
       } else {
         extraPayment = requestedExtraPayment

@@ -1,0 +1,53 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+
+const t = {
+  'privacy.lastUpdated': 'Last updated: February 26, 2026',
+  'privacy.title': 'Privacy Policy',
+  'privacy.infoCollection.title': '1. Information Collection',
+  'privacy.infoCollection.content1': 'This calculator <strong>does not collect, store, or transmit</strong> any of your personal information. All calculations are performed locally in your browser, and data is not sent to any server.',
+  'privacy.infoCollection.content2': 'We use URL parameters to save your calculation settings for easy sharing and return. This data is stored only in your browser address bar.',
+  'privacy.cookies.title': '2. Cookie Usage',
+  'privacy.cookies.content': 'This website does not use cookies or any tracking technologies.',
+  'privacy.thirdParty.title': '3. Third-Party Services',
+  'privacy.thirdParty.content': 'This website is deployed on Cloudflare Workers. Cloudflare may collect certain technical data according to its privacy policy. For details, please refer to the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="text-purple-600 hover:underline">Cloudflare Privacy Policy</a>.',
+  'privacy.security.title': '4. Data Security',
+  'privacy.security.content': 'Since all calculations are performed locally on your device, your data remains secure and is never transmitted or stored.',
+  'privacy.changes.title': '5. Privacy Policy Changes',
+  'privacy.changes.content': 'We may update this privacy policy from time to time. Any changes will be posted on this page.',
+};
+---
+
+<PageLayout>
+  <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">{t['privacy.title']}</h1>
+  
+  <div class="prose prose-gray max-w-none">
+    <p class="text-gray-500 text-sm mb-6">{t['privacy.lastUpdated']}</p>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['privacy.infoCollection.title']}</h2>
+      <p class="text-gray-600 mb-3" set:html={t['privacy.infoCollection.content1']}></p>
+      <p class="text-gray-600">{t['privacy.infoCollection.content2']}</p>
+    </section>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['privacy.cookies.title']}</h2>
+      <p class="text-gray-600">{t['privacy.cookies.content']}</p>
+    </section>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['privacy.thirdParty.title']}</h2>
+      <p class="text-gray-600" set:html={t['privacy.thirdParty.content']}></p>
+    </section>
+    
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['privacy.security.title']}</h2>
+      <p class="text-gray-600">{t['privacy.security.content']}</p>
+    </section>
+    
+    <section>
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">{t['privacy.changes.title']}</h2>
+      <p class="text-gray-600">{t['privacy.changes.content']}</p>
+    </section>
+  </div>
+</PageLayout>

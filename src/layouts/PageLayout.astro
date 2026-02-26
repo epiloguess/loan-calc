@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import LanguagePicker from '../components/LanguagePicker.vue';
+import { useTranslations } from '../i18n/utils';
+
+const lang = (Astro.currentLocale as 'zh' | 'en') || 'zh';
+const t = useTranslations(lang);
+
+const langMap = {
+  zh: 'zh-CN',
+  en: 'en-US',
+};
+
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={langMap[lang]}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- SEO Meta Tags -->
+		<meta name="description" content={t('meta.description')} />
+		<meta name="keywords" content={t('meta.keywords')} />
+		<meta name="author" content="loan.jokerscript.com" />
+		<meta name="robots" content="index, follow" />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://loan.jokerscript.com/" />
+		<meta property="og:title" content={t('meta.title')} />
+		<meta property="og:description" content={t('meta.description')} />
+		<meta property="og:site_name" content={t('meta.siteName')} />
+		
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content="https://loan.jokerscript.com/" />
+		<meta property="twitter:title" content={t('meta.title')} />
+		<meta property="twitter:description" content={t('meta.description')} />
+		
+		<!-- Canonical URL -->
+		<link rel="canonical" href="https://loan.jokerscript.com/" />
+		
+		<title>{t('meta.title')}</title>
+	</head>
+	<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-800 via-purple-900 to-slate-800">
+		<div class="p-6 sm:p-10 flex-1">
+			<div class="bg-white rounded-2xl p-6 sm:p-10 shadow-xl mb-6">
+				<slot />
+			</div>
+			<!-- Footer -->
+			<footer class="border-t border-white/10 pt-4 mt-6">
+				<div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-gray-300">
+					<div class="flex flex-wrap justify-center sm:justify-start gap-4">
+						<a href={lang === 'en' ? '/en' : '/'} class="hover:text-white transition-colors font-semibold">{t('footer.home')}</a>
+						<a href={lang === 'en' ? '/en/about' : '/about'} class="hover:text-white transition-colors">{t('footer.about')}</a>
+						<a href={lang === 'en' ? '/en/privacy' : '/privacy'} class="hover:text-white transition-colors">{t('footer.privacy')}</a>
+						<a href={lang === 'en' ? '/en/terms' : '/terms'} class="hover:text-white transition-colors">{t('footer.terms')}</a>
+					</div>
+					<div class="text-center sm:text-right">
+						<p>&copy; {currentYear} loan.jokerscript.com. {t('footer.rights')}</p>
+						<p class="text-xs mt-1">{t('footer.disclaimer')}</p>
+					</div>
+				</div>
+			</footer>
+		</div>
+		<div class="fixed bottom-4 right-4 z-50">
+			<LanguagePicker client:only="vue" />
+		</div>
+	</body>
+</html>

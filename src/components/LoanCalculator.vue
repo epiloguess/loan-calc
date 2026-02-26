@@ -26,6 +26,26 @@ const router = getRouter()
 let unsubscribeRouter: (() => void) | null = null
 let isUpdatingFromURL = false
 
+// 分享功能
+const showShareMenu = ref(false)
+const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://loan.jokerscript.com'
+
+function copyLink() {
+  navigator.clipboard.writeText(shareUrl)
+  showShareMenu.value = false
+}
+
+function shareToWechat() {
+  showShareMenu.value = false
+}
+
+function shareToTwitter() {
+  const text = encodeURIComponent(`${t('meta.title')} - ${t('meta.description')}`)
+  const url = encodeURIComponent(shareUrl)
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank')
+  showShareMenu.value = false
+}
+
 onMounted(() => {
   // 从 URL 加载参数
   loadParamsFromURL()
@@ -164,14 +184,63 @@ function updateURLDebounced() {
 watch([loanAmount, loanYears, annualRate, repaymentMethod, prepaymentStrategy, prepaymentPlan], updateURLDebounced, { deep: true })
 
 const showDetails = ref(false)
+
+// 格式化警告信息
+function formatWarnings(warnings: string[]): string[] {
+  return warnings.map(w => {
+    try {
+      const parsed = JSON.parse(w)
+      if (parsed.type === 'insufficientBalance') {
+        return t('warning.insufficientBalance', {
+          month: parsed.month,
+          requested: parsed.requested,
+          actual: parsed.actual
+        })
+      }
+      return w
+    } catch {
+      return w
+    }
+  })
+}
 </script>
 
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-800 via-purple-900 to-slate-800 p-5">
-    <div class="grid grid-cols-[380px_1fr] gap-5 max-w-[1600px] mx-auto h-[calc(100vh-40px)]">
+  <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-3 sm:gap-5">
       <!-- 侧边栏：输入区域 -->
-      <aside class="bg-white rounded-2xl p-6 overflow-y-auto shadow-xl">
-        <h1 class="text-2xl text-gray-900 mb-6 pb-4 border-b-2 border-gray-100">{{ t('calculator.title') }}</h1>
+      <aside class="bg-white rounded-2xl p-4 sm:p-6 overflow-y-auto shadow-xl max-h-[calc(100vh-180px)] lg:max-h-[calc(100vh-100px)]">
+        <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+          <h1 class="text-2xl text-gray-900">{{ t('calculator.title') }}</h1>
+          
+          <!-- 分享按钮 -->
+          <div class="relative">
+            <button
+              @click="showShareMenu = !showShareMenu"
+              class="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              :title="t('share.title')"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+            </button>
+
+            <!-- 分享菜单 -->
+            <div v-if="showShareMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-100 z-50 overflow-hidden">
+              <button @click="copyLink" class="w-full px-4 py-3 text-left hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                {{ t('share.copyLink') }}
+              </button>
+              <button @click="shareToTwitter" class="w-full px-4 py-3 text-left hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+                {{ t('share.twitter') }}
+              </button>
+            </div>
+          </div>
+        </div>
 
         <!-- 贷款信息 -->
         <Card variant="default" padding="default" class="mb-6 !p-0 bg-transparent shadow-none">
@@ -296,7 +365,7 @@ const showDetails = ref(false)
           <!-- 警告信息 -->
           <div v-if="result.warnings && result.warnings.length > 0" class="mb-5 flex flex-col gap-2.5">
             <WarningCard
-              v-for="(warning, index) in result.warnings"
+              v-for="(warning, index) in formatWarnings(result.warnings)"
               :key="index"
               :message="warning"
             />
@@ -371,5 +440,4 @@ const showDetails = ref(false)
         </div>
       </main>
     </div>
-  </div>
 </template>
