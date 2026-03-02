@@ -4,7 +4,7 @@ interface Props {
   value?: string
   highlight?: boolean
   subText?: string
-  variant?: 'default' | 'success' | 'warning'
+  variant?: 'default' | 'success' | 'warning' | 'info'
 }
 
 withDefaults(defineProps<Props>(), {
@@ -16,6 +16,7 @@ const variantClasses = {
   default: 'bg-gradient-to-br from-gray-50 to-gray-100',
   success: 'bg-gradient-to-br from-green-50 to-green-100',
   warning: 'bg-gradient-to-br from-orange-50 to-orange-100',
+  info: 'bg-gradient-to-br from-blue-50 to-blue-100',
 }
 </script>
 

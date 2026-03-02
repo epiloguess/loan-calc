@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { CalcResult, PrepaymentPlan } from '../utils/loanCalculator'
 import {
@@ -46,14 +46,21 @@ function shareToTwitter() {
   showShareMenu.value = false
 }
 
+// 防止路由循环更新
+let isRouterUpdating = false
+
 onMounted(() => {
   // 从 URL 加载参数
   loadParamsFromURL()
   // 监听路由变化（如浏览器后退/前进）
   unsubscribeRouter = router.subscribe((route) => {
-    isUpdatingFromURL = true
-    loadParamsFromURL()
-    isUpdatingFromURL = false
+    if (!isRouterUpdating) {
+      isRouterUpdating = true
+      loadParamsFromURL()
+      nextTick(() => {
+        isRouterUpdating = false
+      })
+    }
   })
 })
 
@@ -66,6 +73,7 @@ interface UrlParams {
   loanAmount: number
   loanYears: number
   annualRate: number
+  inflationRate: number
   repaymentMethod: RepaymentMethod
   prepaymentStrategy: PrepaymentStrategy
   firstMonth: number
@@ -73,6 +81,7 @@ interface UrlParams {
   totalTimes: number
   amount: number
   timing: 'beginning' | 'end'
+  enablePrepayment: number // 1 = 启用，0 = 禁用
 }
 
 function parseParams(): UrlParams {
@@ -81,6 +90,7 @@ function parseParams(): UrlParams {
     loanAmount: Number(query.loanAmount) || 1000000,
     loanYears: Number(query.loanYears) || 30,
     annualRate: Number(query.annualRate) || 4.2,
+    inflationRate: Number(query.inflationRate) || 0,
     repaymentMethod: (query.repaymentMethod as RepaymentMethod) || RepaymentMethod.EqualPrincipalInterest,
     prepaymentStrategy: (query.prepaymentStrategy as PrepaymentStrategy) || PrepaymentStrategy.KeepPaymentReduceTerm,
     firstMonth: Number(query.firstMonth) || 12,
@@ -88,6 +98,7 @@ function parseParams(): UrlParams {
     totalTimes: Number(query.totalTimes) ?? 0,
     amount: Number(query.amount) || 100000,
     timing: (query.timing as 'beginning' | 'end') || 'end',
+    enablePrepayment: Number(query.enablePrepayment) ?? 1, // 默认启用
   }
 }
 
@@ -101,7 +112,9 @@ function updateParams(params: Partial<UrlParams>) {
 const loanAmount = ref<number>(1000000)
 const loanYears = ref<number>(30)
 const annualRate = ref<number>(4.2)
+const inflationRate = ref<number>(0)
 const repaymentMethod = ref<RepaymentMethod>(RepaymentMethod.EqualPrincipalInterest)
+const enablePrepayment = ref<boolean>(false) // 是否启用提前还款
 const prepaymentStrategy = ref<PrepaymentStrategy>(PrepaymentStrategy.KeepPaymentReduceTerm)
 const prepaymentPlan = ref<PrepaymentPlan>({
   firstMonth: 12,
@@ -113,19 +126,36 @@ const prepaymentPlan = ref<PrepaymentPlan>({
 
 // 从 URL 加载参数
 function loadParamsFromURL() {
+  isUpdatingFromURL = true
   const params = parseParams()
+
   loanAmount.value = params.loanAmount
   loanYears.value = params.loanYears
   annualRate.value = params.annualRate
+  inflationRate.value = params.inflationRate
   repaymentMethod.value = params.repaymentMethod
+
+  // 使用独立的 enablePrepayment 参数控制开关状态
+  const shouldEnable = params.enablePrepayment !== 0
+  enablePrepayment.value = shouldEnable
+
   prepaymentStrategy.value = params.prepaymentStrategy
-  prepaymentPlan.value = {
-    firstMonth: params.firstMonth,
-    interval: params.interval,
-    amount: params.amount,
-    totalTimes: params.totalTimes,
-    timing: params.timing,
+
+  // 仅在启用提前还款时更新计划（保留用户输入的数据）
+  if (shouldEnable) {
+    prepaymentPlan.value = {
+      firstMonth: params.firstMonth,
+      interval: params.interval,
+      amount: params.amount > 0 ? params.amount : prepaymentPlan.value.amount,
+      totalTimes: params.totalTimes,
+      timing: params.timing,
+    }
   }
+  // 从启用切换到禁用：不更新 prepaymentPlan，保持原有数据方便再次启用
+
+  nextTick(() => {
+    isUpdatingFromURL = false
+  })
 }
 
 const monthlyRate = computed(() => annualRate.value / 100 / 12)
@@ -148,9 +178,10 @@ const result = computed<CalcResult | null>(() => {
     loanAmount: loanAmount.value,
     loanYears: loanYears.value,
     annualRate: annualRate.value,
+    inflationRate: inflationRate.value,
     repaymentMethod: repaymentMethod.value,
     prepaymentStrategy: prepaymentStrategy.value,
-    prepaymentPlan: prepaymentPlan.value,
+    prepaymentPlan: enablePrepayment.value ? prepaymentPlan.value : null,
   })
 })
 
@@ -159,16 +190,17 @@ let updateTimer: ReturnType<typeof setTimeout> | null = null
 
 function updateURLDebounced() {
   if (isUpdatingFromURL) return
-  
+
   if (updateTimer) {
     clearTimeout(updateTimer)
   }
-  
+
   updateTimer = setTimeout(() => {
     updateParams({
       loanAmount: loanAmount.value,
       loanYears: loanYears.value,
       annualRate: annualRate.value,
+      inflationRate: inflationRate.value,
       repaymentMethod: repaymentMethod.value,
       prepaymentStrategy: prepaymentStrategy.value,
       firstMonth: prepaymentPlan.value.firstMonth,
@@ -176,12 +208,13 @@ function updateURLDebounced() {
       totalTimes: prepaymentPlan.value.totalTimes ?? 0,
       amount: prepaymentPlan.value.amount,
       timing: prepaymentPlan.value.timing ?? 'end',
+      enablePrepayment: enablePrepayment.value ? 1 : 0,
     })
     updateTimer = null
   }, 300) // 300ms 防抖
 }
 
-watch([loanAmount, loanYears, annualRate, repaymentMethod, prepaymentStrategy, prepaymentPlan], updateURLDebounced, { deep: true })
+watch([loanAmount, loanYears, annualRate, inflationRate, repaymentMethod, enablePrepayment, prepaymentStrategy, prepaymentPlan], updateURLDebounced, { deep: true })
 
 const showDetails = ref(false)
 
@@ -264,18 +297,18 @@ function formatWarnings(warnings: string[]): string[] {
               :max="20"
               step="0.01"
             />
+            <InputField
+              :label="t('loan.inflationRate')"
+              v-model="inflationRate"
+              :min="0"
+              :max="20"
+              step="0.1"
+            />
             <div class="flex flex-col gap-1.5 col-span-2">
               <label class="text-sm text-gray-500 font-medium">{{ t('loan.method') }}</label>
               <Select v-model="repaymentMethod">
                 <option :value="RepaymentMethod.EqualPrincipalInterest">{{ t('loan.method.equalPI') }}</option>
                 <option :value="RepaymentMethod.EqualPrincipal">{{ t('loan.method.equalP') }}</option>
-              </Select>
-            </div>
-            <div class="flex flex-col gap-1.5 col-span-2">
-              <label class="text-sm text-gray-500 font-medium">{{ t('loan.prepaymentMethod') }}</label>
-              <Select v-model="prepaymentStrategy">
-                <option :value="PrepaymentStrategy.KeepPaymentReduceTerm">{{ t('loan.prepaymentMethod.keepPayment') }}</option>
-                <option :value="PrepaymentStrategy.KeepTermReducePayment">{{ t('loan.prepaymentMethod.keepTerm') }}</option>
               </Select>
             </div>
           </div>
@@ -294,65 +327,94 @@ function formatWarnings(warnings: string[]): string[] {
 
         <!-- 提前还款计划 -->
         <Card variant="default" padding="default" class="!p-0 bg-transparent shadow-none">
-          <h2 class="text-gray-800 text-lg mb-4">{{ t('prepayment.title') }}</h2>
-          <Card padding="sm" class="bg-gray-50">
-            <div class="flex gap-3 mb-3">
-              <InputField
-                :label="t('prepayment.firstMonth')"
-                v-model="prepaymentPlan.firstMonth"
-                :min="1"
-                :max="totalMonths"
-                :placeholder="t('prepayment.placeholder.month')"
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-gray-800 text-lg">{{ t('prepayment.title') }}</h2>
+            <!-- 提前还款开关 -->
+            <label class="flex items-center gap-2 cursor-pointer">
+              <span class="text-sm text-gray-600">{{ t('prepayment.enable') }}</span>
+              <input 
+                v-model="enablePrepayment" 
+                type="checkbox" 
+                class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
               />
-              <InputField
-                :label="t('prepayment.interval')"
-                v-model="prepaymentPlan.interval"
-                :min="0"
-                :max="totalMonths"
-                :placeholder="t('prepayment.placeholder.interval')"
-              />
-            </div>
-            <div class="flex gap-3 mb-3">
-              <InputField
-                :label="t('prepayment.totalTimes')"
-                v-model.number="prepaymentPlan.totalTimes"
-                min="0"
-                :placeholder="t('prepayment.placeholder.times')"
-                :hint="t('prepayment.hint.times')"
-                class="w-32"
-              />
-              <InputField
-                :label="t('prepayment.amount')"
-                v-model.number="prepaymentPlan.amount"
-                min="0"
-                step="10000"
-                :placeholder="t('prepayment.placeholder.amount')"
-                class="flex-1"
-              />
-            </div>
-            <div class="flex gap-3">
-              <div class="flex flex-col gap-1.5 flex-1 min-w-0">
-                <label class="text-sm text-gray-500 font-medium">{{ t('prepayment.timing') }}</label>
-                <Select v-model="prepaymentPlan.timing">
-                  <option value="end">{{ t('prepayment.timing.end') }}</option>
-                  <option value="beginning">{{ t('prepayment.timing.beginning') }}</option>
-                </Select>
-                <span class="text-xs text-gray-400 mt-1">{{ t('prepayment.timing.hint') }}</span>
+            </label>
+          </div>
+          
+          <!-- 提前还款输入区域（仅当启用时显示） -->
+          <div v-if="enablePrepayment">
+            <Card padding="sm" class="bg-gray-50">
+              <div class="flex gap-3 mb-3">
+                <InputField
+                  :label="t('prepayment.firstMonth')"
+                  v-model="prepaymentPlan.firstMonth"
+                  :min="1"
+                  :max="totalMonths"
+                  :placeholder="t('prepayment.placeholder.month')"
+                />
+                <InputField
+                  :label="t('prepayment.interval')"
+                  v-model="prepaymentPlan.interval"
+                  :min="0"
+                  :max="totalMonths"
+                  :placeholder="t('prepayment.placeholder.interval')"
+                />
               </div>
-            </div>
+              <div class="flex gap-3 mb-3">
+                <InputField
+                  :label="t('prepayment.totalTimes')"
+                  v-model.number="prepaymentPlan.totalTimes"
+                  min="0"
+                  :placeholder="t('prepayment.placeholder.times')"
+                  :hint="t('prepayment.hint.times')"
+                  class="w-32"
+                />
+                <InputField
+                  :label="t('prepayment.amount')"
+                  v-model.number="prepaymentPlan.amount"
+                  min="0"
+                  step="10000"
+                  :placeholder="t('prepayment.placeholder.amount')"
+                  class="flex-1"
+                />
+              </div>
+              <div class="flex gap-3">
+                <div class="flex flex-col gap-1.5 flex-1 min-w-0">
+                  <label class="text-sm text-gray-500 font-medium">{{ t('prepayment.timing') }}</label>
+                  <Select v-model="prepaymentPlan.timing">
+                    <option value="end">{{ t('prepayment.timing.end') }}</option>
+                    <option value="beginning">{{ t('prepayment.timing.beginning') }}</option>
+                  </Select>
+                  <span class="text-xs text-gray-400 mt-1">{{ t('prepayment.timing.hint') }}</span>
+                </div>
+              </div>
 
-            <!-- 计划摘要 -->
-            <Card v-if="prepaymentPlan.amount > 0 && prepaymentPlan.firstMonth > 0" variant="primary" padding="sm" class="mt-4">
-              <span class="font-semibold mr-2 whitespace-nowrap">{{ t('prepayment.summary') }}</span>
-              <span class="text-blue-800">
-                {{ t('prepayment.summary.start') }} {{ prepaymentPlan.firstMonth }} {{ t('prepayment.summary.period') }}
-                <span v-if="prepaymentPlan.interval > 0">{{ t('prepayment.summary.every') }} {{ prepaymentPlan.interval }} {{ t('prepayment.summary.interval') }}</span>
-                <span v-else>{{ t('prepayment.summary.once') }}</span>
-                <span v-if="prepaymentPlan.totalTimes && prepaymentPlan.totalTimes > 0">{{ t('prepayment.summary.total') }} {{ prepaymentPlan.totalTimes }} {{ t('prepayment.summary.times') }}</span>
-                <span v-else-if="prepaymentPlan.interval > 0">{{ t('prepayment.summary.until') }}</span>
-                {{ t('prepayment.summary.amount') }} {{ formatCurrency(prepaymentPlan.amount) }}
-              </span>
+              <!-- 计划摘要 -->
+              <Card v-if="prepaymentPlan.amount > 0 && prepaymentPlan.firstMonth > 0" variant="primary" padding="sm" class="mt-4">
+                <span class="font-semibold mr-2 whitespace-nowrap">{{ t('prepayment.summary') }}</span>
+                <span class="text-blue-800">
+                  {{ t('prepayment.summary.start') }} {{ prepaymentPlan.firstMonth }} {{ t('prepayment.summary.period') }}
+                  <span v-if="prepaymentPlan.interval > 0">{{ t('prepayment.summary.every') }} {{ prepaymentPlan.interval }} {{ t('prepayment.summary.interval') }}</span>
+                  <span v-else>{{ t('prepayment.summary.once') }}</span>
+                  <span v-if="prepaymentPlan.totalTimes && prepaymentPlan.totalTimes > 0">{{ t('prepayment.summary.total') }} {{ prepaymentPlan.totalTimes }} {{ t('prepayment.summary.times') }}</span>
+                  <span v-else-if="prepaymentPlan.interval > 0">{{ t('prepayment.summary.until') }}</span>
+                  {{ t('prepayment.summary.amount') }} {{ formatCurrency(prepaymentPlan.amount) }}
+                </span>
+              </Card>
             </Card>
+
+            <!-- 提前还款策略选择（仅当启用提前还款时显示） -->
+            <div class="flex flex-col gap-1.5 mt-4">
+              <label class="text-sm text-gray-500 font-medium">{{ t('loan.prepaymentMethod') }}</label>
+              <Select v-model="prepaymentStrategy">
+                <option :value="PrepaymentStrategy.KeepPaymentReduceTerm">{{ t('loan.prepaymentMethod.keepPayment') }}</option>
+                <option :value="PrepaymentStrategy.KeepTermReducePayment">{{ t('loan.prepaymentMethod.keepTerm') }}</option>
+              </Select>
+            </div>
+          </div>
+          
+          <!-- 未启用提示 -->
+          <Card v-else padding="sm" class="bg-gray-50 text-gray-500 text-sm">
+            {{ t('prepayment.disabled') }}
           </Card>
         </Card>
       </aside>
@@ -419,6 +481,49 @@ function formatWarnings(warnings: string[]): string[] {
               :sub-text="t('result.savingRatio.sub')"
             >
               <template #value>{{ (result.interestSavingRatio * 100).toFixed(2) }}%</template>
+            </ResultCard>
+
+            <ResultCard
+              v-if="inflationRate > 0"
+              :label="t('result.realRate')"
+              variant="primary"
+              :sub-text="t('result.realRate.sub')"
+            >
+              <template #value>{{ result.realRate.toFixed(2) }}%</template>
+            </ResultCard>
+
+            <ResultCard
+              v-if="inflationRate > 0"
+              :label="t('result.purchasingPowerLoss')"
+              variant="warning"
+              :sub-text="t('result.purchasingPowerLoss.sub')"
+            >
+              <template #value>{{ result.purchasingPowerLoss.toFixed(2) }}%</template>
+            </ResultCard>
+
+            <ResultCard
+              v-if="inflationRate > 0"
+              :label="t('result.discountedTotal')"
+              variant="info"
+              :sub-text="t('result.discountedTotal.sub')"
+            >
+              <template #value>{{ formatCurrency(result.discountedTotalPayment) }}</template>
+            </ResultCard>
+
+            <ResultCard
+              v-if="inflationRate > 0"
+              :label="t('result.discountedInterest')"
+              :sub-text="t('result.discountedInterest.sub')"
+            >
+              <template #value>{{ formatCurrency(result.discountedTotalInterest) }}</template>
+            </ResultCard>
+
+            <ResultCard
+              v-if="inflationRate > 0"
+              :label="t('result.inflationImpact')"
+              :sub-text="t('result.inflationImpact.sub')"
+            >
+              <template #value>{{ formatCurrency(result.totalPayment - result.discountedTotalPayment) }}</template>
             </ResultCard>
           </div>
 

@@ -41,6 +41,7 @@ export const ui = {
     'loan.amount': '贷款金额 (元)',
     'loan.years': '贷款年限 (年)',
     'loan.rate': '年利率 (%)',
+    'loan.inflationRate': '年通胀率 (%)',
     'loan.method': '还款方式',
     'loan.method.equalPI': '等额本息',
     'loan.method.equalP': '等额本金',
@@ -55,6 +56,8 @@ export const ui = {
     
     // 提前还款计划
     'prepayment.title': '提前还款计划',
+    'prepayment.enable': '启用',
+    'prepayment.disabled': '未启用提前还款，仅计算原计划还款',
     'prepayment.firstMonth': '首次还款期数',
     'prepayment.interval': '间隔期数',
     'prepayment.totalTimes': '还款次数',
@@ -95,6 +98,16 @@ export const ui = {
     'result.savedInterest': '节省利息',
     'result.savingRatio': '节省利息/提前还款',
     'result.savingRatio.sub': '每提前还款 1 元，节省利息',
+    'result.realRate': '实际利率',
+    'result.realRate.sub': '费雪公式：(1+ 名义利率)/(1+ 通胀率)-1',
+    'result.discountedTotal': '折现后总还款',
+    'result.discountedTotal.sub': '考虑通胀后的当前购买力',
+    'result.discountedInterest': '折现后总利息',
+    'result.discountedInterest.sub': '利息的当前购买力',
+    'result.purchasingPowerLoss': '货币购买力损失',
+    'result.purchasingPowerLoss.sub': '期末相对期初的购买力贬值',
+    'result.inflationImpact': '通胀侵蚀金额',
+    'result.inflationImpact.sub': '名义还款与折现还款的差额',
     
     // 明细
     'result.toggleDetails': '查看每月明细',
@@ -166,6 +179,7 @@ export const ui = {
     'loan.amount': 'Loan Amount (¥)',
     'loan.years': 'Loan Term (Years)',
     'loan.rate': 'Annual Interest Rate (%)',
+    'loan.inflationRate': 'Annual Inflation Rate (%)',
     'loan.method': 'Repayment Method',
     'loan.method.equalPI': 'Equal Principal & Interest',
     'loan.method.equalP': 'Equal Principal',
@@ -180,6 +194,8 @@ export const ui = {
     
     // 提前还款计划
     'prepayment.title': 'Early Repayment Plan',
+    'prepayment.enable': 'Enable',
+    'prepayment.disabled': 'Early repayment is disabled. Calculating original payment schedule only.',
     'prepayment.firstMonth': 'First Repayment Month',
     'prepayment.interval': 'Interval (Months)',
     'prepayment.totalTimes': 'Number of Times',
@@ -220,6 +236,16 @@ export const ui = {
     'result.savedInterest': 'Interest Saved',
     'result.savingRatio': 'Interest Saved / Early Repayment',
     'result.savingRatio.sub': 'Interest saved per ¥1 early repaid',
+    'result.realRate': 'Real Interest Rate',
+    'result.realRate.sub': 'Fisher: (1+nominal)/(1+inflation)-1',
+    'result.discountedTotal': 'Discounted Total Payment',
+    'result.discountedTotal.sub': 'Present value considering inflation',
+    'result.discountedInterest': 'Discounted Total Interest',
+    'result.discountedInterest.sub': 'Present value of interest',
+    'result.purchasingPowerLoss': 'Purchasing Power Loss',
+    'result.purchasingPowerLoss.sub': 'Currency depreciation over loan term',
+    'result.inflationImpact': 'Inflation Impact',
+    'result.inflationImpact.sub': 'Difference between nominal and present value',
     
     // 明细
     'result.toggleDetails': 'View Monthly Details',

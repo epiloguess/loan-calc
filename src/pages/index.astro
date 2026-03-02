@@ -2,10 +2,131 @@
 import Layout from '../layouts/Layout.astro';
 import LoanCalculator from '../components/LoanCalculator.vue';
 import ErrorBoundary from '../components/ErrorBoundary.vue';
+import { useTranslations } from '../i18n/utils';
+
+const lang = (Astro.currentLocale as 'zh' | 'en') || 'zh';
+const t = useTranslations(lang);
 ---
 
 <Layout>
 	<ErrorBoundary client:only="vue">
-		<LoanCalculator client:only="vue" />
+		<LoanCalculator client:only="vue">
+			<!-- 骨架屏占位符 - 在 Vue 组件加载前显示 -->
+			<div slot="fallback" class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-3 sm:gap-5 animate-pulse">
+				<!-- 侧边栏：输入区域骨架屏 -->
+				<aside class="bg-white rounded-2xl p-4 sm:p-6 shadow-xl">
+					<div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+						<div class="h-7 w-40 bg-gray-200 rounded"></div>
+						<div class="h-9 w-9 bg-gray-200 rounded-lg"></div>
+					</div>
+
+					<!-- 贷款信息 -->
+					<div class="mb-6">
+						<div class="h-6 w-32 bg-gray-200 rounded mb-4"></div>
+						<div class="grid grid-cols-2 gap-4">
+							<div class="col-span-2">
+								<div class="h-4 w-20 bg-gray-200 rounded mb-2"></div>
+								<div class="h-10 bg-gray-100 rounded"></div>
+							</div>
+							<div>
+								<div class="h-4 w-16 bg-gray-200 rounded mb-2"></div>
+								<div class="h-10 bg-gray-100 rounded"></div>
+							</div>
+							<div>
+								<div class="h-4 w-16 bg-gray-200 rounded mb-2"></div>
+								<div class="h-10 bg-gray-100 rounded"></div>
+							</div>
+							<div class="col-span-2">
+								<div class="h-4 w-24 bg-gray-200 rounded mb-2"></div>
+								<div class="h-10 bg-gray-100 rounded"></div>
+							</div>
+							<div class="col-span-2">
+								<div class="h-4 w-32 bg-gray-200 rounded mb-2"></div>
+								<div class="h-10 bg-gray-100 rounded"></div>
+							</div>
+						</div>
+						<div class="mt-4 h-14 bg-green-50 rounded-lg"></div>
+					</div>
+
+					<!-- 提前还款计划 -->
+					<div>
+						<div class="h-6 w-32 bg-gray-200 rounded mb-4"></div>
+						<div class="bg-gray-50 rounded-lg p-4">
+							<div class="flex gap-3 mb-3">
+								<div class="flex-1">
+									<div class="h-4 w-20 bg-gray-200 rounded mb-2"></div>
+									<div class="h-10 bg-gray-100 rounded"></div>
+								</div>
+								<div class="flex-1">
+									<div class="h-4 w-16 bg-gray-200 rounded mb-2"></div>
+									<div class="h-10 bg-gray-100 rounded"></div>
+								</div>
+							</div>
+							<div class="flex gap-3 mb-3">
+								<div class="w-32">
+									<div class="h-4 w-16 bg-gray-200 rounded mb-2"></div>
+									<div class="h-10 bg-gray-100 rounded"></div>
+								</div>
+								<div class="flex-1">
+									<div class="h-4 w-20 bg-gray-200 rounded mb-2"></div>
+									<div class="h-10 bg-gray-100 rounded"></div>
+								</div>
+							</div>
+							<div class="flex gap-3">
+								<div class="flex-1">
+									<div class="h-4 w-20 bg-gray-200 rounded mb-2"></div>
+									<div class="h-10 bg-gray-100 rounded"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</aside>
+
+				<!-- 主内容：结果区域骨架屏 -->
+				<main class="bg-white rounded-2xl p-6 shadow-xl">
+					<div class="h-6 w-32 bg-gray-200 rounded mb-6"></div>
+					
+					<!-- 结果卡片骨架屏 -->
+					<div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 mb-6">
+						<div class="rounded-xl p-5 bg-gray-50">
+							<div class="h-4 w-24 bg-gray-200 rounded mb-3"></div>
+							<div class="h-8 w-32 bg-gray-200 rounded"></div>
+						</div>
+						<div class="rounded-xl p-5 bg-gray-50">
+							<div class="h-4 w-24 bg-gray-200 rounded mb-3"></div>
+							<div class="h-8 w-32 bg-gray-200 rounded"></div>
+						</div>
+						<div class="rounded-xl p-5 bg-gray-50">
+							<div class="h-4 w-24 bg-gray-200 rounded mb-3"></div>
+							<div class="h-8 w-32 bg-gray-200 rounded"></div>
+						</div>
+						<div class="rounded-xl p-5 bg-gray-50">
+							<div class="h-4 w-24 bg-gray-200 rounded mb-3"></div>
+							<div class="h-8 w-32 bg-gray-200 rounded"></div>
+						</div>
+					</div>
+
+					<!-- 按钮骨架屏 -->
+					<div class="text-center">
+						<div class="h-11 w-64 bg-gray-200 rounded-lg inline-block"></div>
+					</div>
+				</main>
+			</div>
+		</LoanCalculator>
 	</ErrorBoundary>
 </Layout>
+
+<style is:global>
+.animate-pulse {
+	animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.5;
+	}
+}
+</style>

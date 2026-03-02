@@ -73,6 +73,12 @@ export interface CalcResult {
   interestSavingRatio: number // 节省利息/提前还款总额的比值，反映提前还款的性价比
   shortenedMonths: number // 缩短的期数
   warnings: string[] // 业务警告信息
+  // 通胀相关字段
+  inflationRate: number // 年化通胀率
+  realRate: number // 实际利率（费雪公式：(1+名义利率)/(1+通胀率)-1）
+  discountedTotalPayment: number // 折现后的总还款额（考虑通胀）
+  discountedTotalInterest: number // 折现后的总利息
+  purchasingPowerLoss: number // 货币购买力损失百分比（期末相对期初）
 }
 
 export interface LoanParams {
@@ -82,6 +88,7 @@ export interface LoanParams {
   repaymentMethod: RepaymentMethod
   prepaymentStrategy: PrepaymentStrategy
   prepaymentPlan: PrepaymentPlan | null
+  inflationRate?: number // 年化通胀率百分比（如 3 表示 3%）
 }
 
 export interface ValidationResult {
@@ -507,6 +514,45 @@ export function calculateLoan(params: LoanParams): CalcResult | null {
     ? roundToCurrency(savedInterest.div(totalExtraPayment)).toNumber()
     : 0
 
+  // 通胀相关计算
+  const inflationRate = params.inflationRate ?? 0
+  // 验证通胀率范围
+  if (inflationRate < 0 || inflationRate > 20) {
+    warnings.push('通胀率应在 0-20% 之间')
+  }
+  const inflationRateDecimal = toDecimal(inflationRate).div(100)
+
+  // 实际利率计算（精确费雪公式）：(1 + 名义利率) / (1 + 通胀率) - 1
+  // 参考：Fisher Equation, https://en.wikipedia.org/wiki/Fisher_equation
+  const nominalRateDecimal = toDecimal(annualRate).div(100)
+  const realRate = inflationRate === 0
+    ? annualRate
+    : nominalRateDecimal.minus(inflationRateDecimal).div(new Decimal(1).plus(inflationRateDecimal)).times(100).toNumber()
+
+  // 计算折现后的还款金额（考虑通胀）
+  // 折现公式：PV = CF / (1 + inflation)^n，将未来现金流折现为当前购买力
+  let discountedTotalPayment = new Decimal(0)
+  let discountedTotalInterest = new Decimal(0)
+  const monthlyInflationRate = inflationRate / 100 / 12
+
+  for (let i = 0; i < monthDetails.length; i++) {
+    const discountFactor = new Decimal(1).plus(monthlyInflationRate).pow(i + 1)
+    discountedTotalPayment = discountedTotalPayment.plus(
+      toDecimal(monthDetails[i].payment).plus(monthDetails[i].extraPayment).div(discountFactor)
+    )
+    discountedTotalInterest = discountedTotalInterest.plus(
+      toDecimal(monthDetails[i].interest).div(discountFactor)
+    )
+  }
+
+  // 通胀对购买力的影响：计算货币贬值比例
+  // 公式：贬值比例 = 1 - 1/(1+ 通胀率)^年数
+  const monthsPerYear = 12
+  const yearsDecimal = new Decimal(actualMonths).div(monthsPerYear)
+  const purchasingPowerLoss = inflationRate > 0
+    ? new Decimal(1).minus(new Decimal(1).plus(inflationRateDecimal).pow(yearsDecimal).pow(-1)).times(100)
+    : new Decimal(0)
+
   return {
     totalPayment: roundToCurrency(totalPrincipal.plus(totalInterest).plus(totalExtraPayment)).toNumber(),
     totalInterest: roundToCurrency(totalInterest).toNumber(),
@@ -518,6 +564,11 @@ export function calculateLoan(params: LoanParams): CalcResult | null {
     interestSavingRatio,
     shortenedMonths,
     warnings,
+    inflationRate,
+    realRate,
+    discountedTotalPayment: roundToCurrency(discountedTotalPayment).toNumber(),
+    discountedTotalInterest: roundToCurrency(discountedTotalInterest).toNumber(),
+    purchasingPowerLoss: roundToCurrency(purchasingPowerLoss).toNumber(),
   }
 }
 
