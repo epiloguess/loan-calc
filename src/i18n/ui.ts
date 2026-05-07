@@ -122,6 +122,9 @@ export const ui = {
     'detail.extra': '提前还款',
     'detail.interestCumulative': '利息（累计）',
     
+    'detail.loadMore': '加载更多',
+    'detail.showingAll': '已显示全部 {total} 条',
+    
     // 警告
     'warning.negativeBalance': '警告：账户余额不足，请检查提前还款计划',
     'warning.overpaid': '警告：已超额还款',
@@ -139,12 +142,60 @@ export const ui = {
     'share.title': '分享',
     'share.copyLink': '复制链接',
     'share.twitter': '分享到 Twitter',
-    'share.wechat': '分享到微信',
+
+    // Hero
+    'hero.tagline': '智能贷款规划，一目了然',
+    'hero.title': '提前还款，能省多少？',
+    'hero.subtitle': '支持等额本息/等额本金、自定义提前还款计划，精准计算节省利息。所有计算在浏览器本地完成，无需注册，不收集任何数据。',
+    'hero.cta': '开始计算',
+    'hero.feature.1': '两种还款方式',
+    'hero.feature.2': '自定义提前还款',
+    'hero.feature.3': '通胀分析',
+    'hero.feature.4': '完全免费',
 
     // 错误
     'error.title': '出错了',
     'error.message': '应用程序遇到错误，请刷新页面重试。',
     'error.reload': '刷新页面',
+
+    // 隐私政策
+    'privacy.title': '隐私政策',
+    'privacy.lastUpdated': '最后更新日期：2026 年 2 月 26 日',
+    'privacy.infoCollection.title': '1. 信息收集',
+    'privacy.infoCollection.content1': '本计算器<strong>不收集、存储或传输</strong>您的任何个人信息。所有计算都在您的浏览器本地完成，数据不会发送到任何服务器。',
+    'privacy.infoCollection.content2': '我们使用 URL 参数保存您的计算设置，方便您分享和返回。这些数据仅存储在您的浏览器地址栏中。',
+    'privacy.cookies.title': '2. Cookie 使用',
+    'privacy.cookies.content': '本网站不使用 Cookie 或任何跟踪技术。',
+    'privacy.thirdParty.title': '3. 第三方服务',
+    'privacy.thirdParty.content': '本网站部署在 Cloudflare Workers 上，Cloudflare 可能会根据其隐私政策收集某些技术数据。详情请参阅 <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="text-purple-600 hover:underline">Cloudflare 隐私政策</a>。',
+    'privacy.security.title': '4. 数据安全',
+    'privacy.security.content': '由于所有计算都在您的设备本地完成，您的数据始终保持安全，不会被传输或存储。',
+    'privacy.changes.title': '5. 隐私政策更新',
+    'privacy.changes.content': '我们可能会不时更新本隐私政策。任何更改都将发布在此页面上。',
+
+    // 使用条款
+    'terms.title': '使用条款',
+    'terms.lastUpdated': '最后更新日期：2026 年 2 月 26 日',
+    'terms.service.title': '1. 服务说明',
+    'terms.service.content': '本贷款提前还款计算器（以下简称"本服务"）是一个免费在线工具，旨在帮助用户计算贷款提前还款的利息节省情况。',
+    'terms.disclaimer.title': '2. 免责声明',
+    'terms.disclaimer.important': '重要提示：',
+    'terms.disclaimer.intro': '本计算器提供的计算结果仅供参考，不构成财务、法律或专业建议。',
+    'terms.disclaimer.item1': '实际还款金额以您与银行签订的贷款合同和银行公布的数据为准',
+    'terms.disclaimer.item2': '不同银行的贷款产品、利率政策和提前还款规定可能有所不同',
+    'terms.disclaimer.item3': '本计算器不保证计算结果的准确性，不对因使用或依赖计算结果造成的任何损失负责',
+    'terms.disclaimer.item4': '在进行任何财务决策前，建议咨询专业的财务顾问或您的贷款银行',
+    'terms.restrictions.title': '3. 使用限制',
+    'terms.restrictions.intro': '您同意在使用本服务时：',
+    'terms.restrictions.item1': '不将本服务用于任何非法目的',
+    'terms.restrictions.item2': '不尝试干扰或破坏本服务的正常运行',
+    'terms.restrictions.item3': '不提供虚假或误导性的贷款信息',
+    'terms.ip.title': '4. 知识产权',
+    'terms.ip.content': '本服务的代码、设计、内容等知识产权归作者所有。未经授权，不得用于商业用途。',
+    'terms.serviceChanges.title': '5. 服务变更',
+    'terms.serviceChanges.content': '我们保留随时修改、暂停或终止本服务的权利，恕不另行通知。',
+    'terms.contact.title': '6. 联系方式',
+    'terms.contact.content': '如有任何问题或建议，请通过网站反馈功能联系我们。',
   },
   en: {
     // 通用
@@ -260,6 +311,9 @@ export const ui = {
     'detail.extra': 'Early Repayment',
     'detail.interestCumulative': 'Interest (Cumulative)',
     
+    'detail.loadMore': 'Load More',
+    'detail.showingAll': 'Showing all {total} entries',
+    
     // 警告
     'warning.negativeBalance': 'Warning: Insufficient balance, please check early repayment plan',
     'warning.overpaid': 'Warning: Overpaid',
@@ -277,11 +331,59 @@ export const ui = {
     'share.title': 'Share',
     'share.copyLink': 'Copy Link',
     'share.twitter': 'Share on Twitter',
-    'share.wechat': 'Share on WeChat',
+
+    // Hero
+    'hero.tagline': 'Smart Loan Planning, At a Glance',
+    'hero.title': 'How Much Can You Save?',
+    'hero.subtitle': 'Supports equal principal & interest, custom prepayment plans, and precise interest savings calculations. All computed locally in your browser. No sign-up, no data collected.',
+    'hero.cta': 'Start Calculating',
+    'hero.feature.1': 'Two Repayment Methods',
+    'hero.feature.2': 'Custom Prepayment',
+    'hero.feature.3': 'Inflation Analysis',
+    'hero.feature.4': 'Completely Free',
 
     // 错误
     'error.title': 'Oops!',
     'error.message': 'Something went wrong. Please refresh the page to try again.',
     'error.reload': 'Refresh Page',
+
+    // Privacy Policy
+    'privacy.title': 'Privacy Policy',
+    'privacy.lastUpdated': 'Last updated: February 26, 2026',
+    'privacy.infoCollection.title': '1. Information Collection',
+    'privacy.infoCollection.content1': 'This calculator <strong>does not collect, store, or transmit</strong> any of your personal information. All calculations are performed locally in your browser, and data is not sent to any server.',
+    'privacy.infoCollection.content2': 'We use URL parameters to save your calculation settings for easy sharing and return. This data is stored only in your browser address bar.',
+    'privacy.cookies.title': '2. Cookie Usage',
+    'privacy.cookies.content': 'This website does not use cookies or any tracking technologies.',
+    'privacy.thirdParty.title': '3. Third-Party Services',
+    'privacy.thirdParty.content': 'This website is deployed on Cloudflare Workers. Cloudflare may collect certain technical data according to its privacy policy. For details, please refer to the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="text-purple-600 hover:underline">Cloudflare Privacy Policy</a>.',
+    'privacy.security.title': '4. Data Security',
+    'privacy.security.content': 'Since all calculations are performed locally on your device, your data remains secure and is never transmitted or stored.',
+    'privacy.changes.title': '5. Privacy Policy Changes',
+    'privacy.changes.content': 'We may update this privacy policy from time to time. Any changes will be posted on this page.',
+
+    // Terms of Use
+    'terms.title': 'Terms of Use',
+    'terms.lastUpdated': 'Last updated: February 26, 2026',
+    'terms.service.title': '1. Service Description',
+    'terms.service.content': 'This Loan Early Repayment Calculator (hereinafter referred to as "the Service") is a free online tool designed to help users calculate interest savings from early loan repayment.',
+    'terms.disclaimer.title': '2. Disclaimer',
+    'terms.disclaimer.important': 'Important: ',
+    'terms.disclaimer.intro': 'The calculation results provided by this calculator are for reference only and do not constitute financial, legal, or professional advice.',
+    'terms.disclaimer.item1': 'Actual repayment amounts are subject to your loan contract with the bank and the bank\'s published data',
+    'terms.disclaimer.item2': 'Different banks may have different loan products, interest rate policies, and early repayment regulations',
+    'terms.disclaimer.item3': 'This calculator does not guarantee the accuracy of calculation results and is not liable for any losses resulting from the use of or reliance on the calculation results',
+    'terms.disclaimer.item4': 'Before making any financial decisions, it is recommended to consult a professional financial advisor or your lending bank',
+    'terms.restrictions.title': '3. Usage Restrictions',
+    'terms.restrictions.intro': 'You agree that when using this service:',
+    'terms.restrictions.item1': 'Do not use this service for any illegal purposes',
+    'terms.restrictions.item2': 'Do not attempt to interfere with or disrupt the normal operation of this service',
+    'terms.restrictions.item3': 'Do not provide false or misleading loan information',
+    'terms.ip.title': '4. Intellectual Property',
+    'terms.ip.content': 'The intellectual property rights of the code, design, content, etc. of this service belong to the owner. Unauthorized use for commercial purposes is prohibited.',
+    'terms.serviceChanges.title': '5. Service Changes',
+    'terms.serviceChanges.content': 'We reserve the right to modify, suspend, or terminate this service at any time without prior notice.',
+    'terms.contact.title': '6. Contact Information',
+    'terms.contact.content': 'If you have any questions or suggestions, please contact us through the website feedback feature.',
   },
 } as const;

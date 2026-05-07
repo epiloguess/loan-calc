@@ -18,6 +18,15 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
   'update:modelValue': [value: number | string]
 }>()
+
+function onInput(e: Event) {
+  const val = (e.target as HTMLInputElement).value
+  if (props.type === 'number') {
+    emit('update:modelValue', val === '' ? '' : Number(val))
+  } else {
+    emit('update:modelValue', val)
+  }
+}
 </script>
 
 <template>
@@ -29,8 +38,8 @@ const emit = defineEmits<{
     :step
     :placeholder
     :disabled
-    class="px-2.5 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all disabled:bg-gray-100 disabled:cursor-not-allowed"
+    class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all disabled:bg-gray-50 disabled:text-gray-400"
     :class="props.class"
-    @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+    @input="onInput"
   />
 </template>

@@ -18,11 +18,9 @@ class Router {
     const path = window.location.pathname
     const search = window.location.search
 
-    // 解析 locale: /zh/, /en/, 或 /
     const pathParts = path.split('/').filter(Boolean)
     const locale = (pathParts[0] === 'zh' || pathParts[0] === 'en') ? pathParts[0] : 'zh'
 
-    // 解析 query 参数
     const query: Record<string, string> = {}
     const params = new URLSearchParams(search)
     params.forEach((value, key) => {
@@ -47,52 +45,46 @@ class Router {
     return { ...this.currentRoute }
   }
 
-  public push(route: { locale?: string; query?: Record<string, string> }) {
+  public push(route: { locale?: string; query?: Record<string, string | number> }) {
     const newLocale = route.locale !== undefined ? route.locale : this.currentRoute.locale
     const newQuery = route.query ?? this.currentRoute.query
 
-    // 构建 URL: 默认语言不加前缀
     const localePrefix = newLocale === 'zh' ? '' : `/${newLocale}`
     const queryString = Object.keys(newQuery).length > 0
-      ? '?' + new URLSearchParams(newQuery).toString()
+      ? '?' + new URLSearchParams(newQuery as Record<string, string>).toString()
       : ''
 
-    // 确保路径以 / 开头
     const newPath = localePrefix ? `${localePrefix}${queryString}` : `/${queryString}`
 
     window.history.pushState({ locale: newLocale, query: newQuery }, '', newPath)
-    this.currentRoute = { locale: newLocale, query: newQuery }
+    this.currentRoute = { locale: newLocale, query: newQuery as Record<string, string> }
     this.notifyListeners()
   }
 
-  public replace(route: { query?: Record<string, string> }) {
+  public replace(route: { query?: Record<string, string | number> }) {
     const newQuery = route.query ?? this.currentRoute.query
     const currentLocale = this.currentRoute.locale
 
-    // 构建 URL: 默认语言不加前缀
     const localePrefix = currentLocale === 'zh' ? '' : `/${currentLocale}`
     const queryString = Object.keys(newQuery).length > 0
-      ? '?' + new URLSearchParams(newQuery).toString()
+      ? '?' + new URLSearchParams(newQuery as Record<string, string>).toString()
       : ''
 
-    // 确保路径以 / 开头
     const newPath = localePrefix ? `${localePrefix}${queryString}` : `/${queryString}`
 
     window.history.replaceState({ locale: currentLocale, query: newQuery }, '', newPath)
-    this.currentRoute = { locale: currentLocale, query: newQuery }
+    this.currentRoute = { locale: currentLocale, query: newQuery as Record<string, string> }
     this.notifyListeners()
   }
 
   public subscribe(listener: RouteListener): () => void {
     this.listeners.add(listener)
-    // 返回取消订阅函数（不立即调用，由调用者自行处理初始状态）
     return () => {
       this.listeners.delete(listener)
     }
   }
 }
 
-// 单例
 let routerInstance: Router | null = null
 
 export function getRouter(): Router {

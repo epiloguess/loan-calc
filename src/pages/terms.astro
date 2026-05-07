@@ -1,66 +1,80 @@
 ---
-import PageLayout from '../layouts/PageLayout.astro';
+import Layout from '../layouts/Layout.astro';
 import { useTranslations } from '../i18n/utils';
 
 const lang = (Astro.currentLocale as 'zh' | 'en') || 'zh';
 const t = useTranslations(lang);
 ---
 
-<PageLayout>
-  <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">使用条款</h1>
-  
-  <div class="prose prose-gray max-w-none">
-    <p class="text-gray-500 text-sm mb-6">最后更新日期：2026 年 2 月 26 日</p>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">1. 服务说明</h2>
-      <p class="text-gray-600">
-        本贷款提前还款计算器（以下简称"本服务"）是一个免费在线工具，旨在帮助用户计算贷款提前还款的利息节省情况。
-      </p>
-    </section>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">2. 免责声明</h2>
-      <p class="text-gray-600 mb-3">
-        <strong>重要提示：</strong>本计算器提供的计算结果仅供参考，不构成财务、法律或专业建议。
-      </p>
-      <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
-        <li>实际还款金额以您与银行签订的贷款合同和银行公布的数据为准</li>
-        <li>不同银行的贷款产品、利率政策和提前还款规定可能有所不同</li>
-        <li>本计算器不保证计算结果的准确性，不对因使用或依赖计算结果造成的任何损失负责</li>
-        <li>在进行任何财务决策前，建议咨询专业的财务顾问或您的贷款银行</li>
-      </ul>
-    </section>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">3. 使用限制</h2>
-      <p class="text-gray-600 mb-3">您同意在使用本服务时：</p>
-      <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
-        <li>不将本服务用于任何非法目的</li>
-        <li>不尝试干扰或破坏本服务的正常运行</li>
-        <li>不提供虚假或误导性的贷款信息</li>
-      </ul>
-    </section>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">4. 知识产权</h2>
-      <p class="text-gray-600">
-        本服务的代码、设计、内容等知识产权归作者所有。未经授权，不得用于商业用途。
-      </p>
-    </section>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">5. 服务变更</h2>
-      <p class="text-gray-600">
-        我们保留随时修改、暂停或终止本服务的权利，恕不另行通知。
-      </p>
-    </section>
-    
-    <section>
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">6. 联系方式</h2>
-      <p class="text-gray-600">
-        如有任何问题或建议，请通过网站反馈功能联系我们。
-      </p>
-    </section>
-  </div>
-</PageLayout>
+<Layout title={t('terms.title')} description="使用条款 - loan.jokerscript.com" variant="page">
+	<Fragment slot="hero">
+		<div class="text-center">
+			<h1 class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">{t('terms.title')}</h1>
+			<p class="text-xs text-gray-500">{t('terms.lastUpdated')}</p>
+		</div>
+	</Fragment>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('terms.service.title')}</h2>
+		<p class="text-gray-600 text-sm">{t('terms.service.content')}</p>
+	</section>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('terms.disclaimer.title')}</h2>
+		<p class="text-gray-600 mb-3 text-sm">
+			<strong>{t('terms.disclaimer.important')}</strong>{t('terms.disclaimer.intro')}
+		</p>
+		<ul class="space-y-1.5 text-gray-600 text-sm ml-4">
+			<li class="flex items-start gap-2">
+				<span class="text-gray-400 mt-1 shrink-0">-</span>
+				<span>{t('terms.disclaimer.item1')}</span>
+			</li>
+			<li class="flex items-start gap-2">
+				<span class="text-gray-400 mt-1 shrink-0">-</span>
+				<span>{t('terms.disclaimer.item2')}</span>
+			</li>
+			<li class="flex items-start gap-2">
+				<span class="text-gray-400 mt-1 shrink-0">-</span>
+				<span>{t('terms.disclaimer.item3')}</span>
+			</li>
+			<li class="flex items-start gap-2">
+				<span class="text-gray-400 mt-1 shrink-0">-</span>
+				<span>{t('terms.disclaimer.item4')}</span>
+			</li>
+		</ul>
+	</section>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('terms.restrictions.title')}</h2>
+		<p class="text-gray-600 mb-3 text-sm">{t('terms.restrictions.intro')}</p>
+		<ul class="space-y-1.5 text-gray-600 text-sm ml-4">
+			<li class="flex items-start gap-2">
+				<span class="text-gray-400 mt-1 shrink-0">-</span>
+				<span>{t('terms.restrictions.item1')}</span>
+			</li>
+			<li class="flex items-start gap-2">
+				<span class="text-gray-400 mt-1 shrink-0">-</span>
+				<span>{t('terms.restrictions.item2')}</span>
+			</li>
+			<li class="flex items-start gap-2">
+				<span class="text-gray-400 mt-1 shrink-0">-</span>
+				<span>{t('terms.restrictions.item3')}</span>
+			</li>
+		</ul>
+	</section>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('terms.ip.title')}</h2>
+		<p class="text-gray-600 text-sm">{t('terms.ip.content')}</p>
+	</section>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('terms.serviceChanges.title')}</h2>
+		<p class="text-gray-600 text-sm">{t('terms.serviceChanges.content')}</p>
+	</section>
+
+	<section>
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('terms.contact.title')}</h2>
+		<p class="text-gray-600 text-sm">{t('terms.contact.content')}</p>
+	</section>
+</Layout>

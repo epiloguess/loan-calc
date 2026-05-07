@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface Props {
-  variant?: 'primary' | 'secondary' | 'outline'
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
   size?: 'sm' | 'md' | 'lg'
   disabled?: boolean
   loading?: boolean
@@ -15,25 +15,26 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const variantClasses = {
-  primary: 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white hover:opacity-90',
-  secondary: 'bg-gray-100 text-gray-700 hover:bg-gray-200',
-  outline: 'border-2 border-indigo-500 text-indigo-500 hover:bg-gradient-to-br hover:from-indigo-500 hover:to-purple-600 hover:text-white',
+  primary: 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 shadow-sm',
+  secondary: 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300',
+  outline: 'border border-brand-500 text-brand-600 hover:bg-brand-50 active:bg-brand-100',
+  ghost: 'text-gray-600 hover:bg-gray-100 active:bg-gray-200',
 }
 
 const sizeClasses = {
   sm: 'px-3 py-1.5 text-xs',
   md: 'px-4 py-2 text-sm',
-  lg: 'px-6 py-2.5 text-base',
+  lg: 'px-5 py-2.5 text-sm',
 }
 </script>
 
 <template>
   <button
     :disabled="disabled || loading"
-    class="rounded-xl font-medium transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-not-allowed"
+    class="rounded-lg font-medium transition-all inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
     :class="[variantClasses[variant], sizeClasses[size], props.class]"
   >
-    <span v-if="loading" class="inline-block animate-spin mr-2">⟳</span>
+    <span v-if="loading" class="inline-block animate-spin">⟳</span>
     <slot />
   </button>
 </template>

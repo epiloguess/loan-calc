@@ -12,27 +12,27 @@ withDefaults(defineProps<Props>(), {
   variant: 'default',
 })
 
-const variantClasses = {
-  default: 'bg-gradient-to-br from-gray-50 to-gray-100',
-  success: 'bg-gradient-to-br from-green-50 to-green-100',
-  warning: 'bg-gradient-to-br from-orange-50 to-orange-100',
-  info: 'bg-gradient-to-br from-blue-50 to-blue-100',
+const borderColors: Record<string, string> = {
+  default: 'border-t-gray-200',
+  success: 'border-t-accent-500',
+  warning: 'border-t-amber-500',
+  info: 'border-t-sky-500',
 }
 </script>
 
 <template>
   <div
-    class="rounded-xl p-5 text-center transition-transform hover:-translate-y-1"
-    :class="variantClasses[variant]"
+    class="rounded-xl border border-gray-100/80 border-t-2 bg-white/60 backdrop-blur-sm px-4 py-3.5"
+    :class="borderColors[variant]"
   >
-    <div class="text-sm text-gray-500 mb-2.5">{{ label }}</div>
+    <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1">{{ label }}</div>
     <div
-      class="text-2xl font-bold"
-      :class="highlight ? 'bg-gradient-to-br from-indigo-500 to-purple-600 bg-clip-text text-transparent' : 'text-gray-900'"
+      class="text-xl font-bold tabular-nums"
+      :class="highlight ? 'bg-gradient-to-r from-brand-500 to-brand-700 bg-clip-text text-transparent' : 'text-gray-900'"
     >
       <slot name="value">{{ value }}</slot>
     </div>
-    <div v-if="subText" class="text-xs text-gray-400 mt-2">
+    <div v-if="subText" class="text-[11px] text-gray-400 mt-1">
       {{ subText }}
     </div>
   </div>

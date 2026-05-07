@@ -1,58 +1,61 @@
 ---
-import PageLayout from '../layouts/PageLayout.astro';
+import Layout from '../layouts/Layout.astro';
 import { useTranslations } from '../i18n/utils';
 
 const lang = (Astro.currentLocale as 'zh' | 'en') || 'zh';
 const t = useTranslations(lang);
 ---
 
-<PageLayout>
-  <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">{t('about.title')}</h1>
-  
-  <p class="text-gray-600 mb-8">{t('about.intro')}</p>
-  
-  <section class="mb-8">
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">{t('about.features.title')}</h2>
-    <ul class="space-y-2 text-gray-600">
-      <li class="flex items-start gap-2">
-        <span class="text-purple-500 mt-1">✓</span>
-        <span>{t('about.features.1')}</span>
-      </li>
-      <li class="flex items-start gap-2">
-        <span class="text-purple-500 mt-1">✓</span>
-        <span>{t('about.features.2')}</span>
-      </li>
-      <li class="flex items-start gap-2">
-        <span class="text-purple-500 mt-1">✓</span>
-        <span>{t('about.features.3')}</span>
-      </li>
-      <li class="flex items-start gap-2">
-        <span class="text-purple-500 mt-1">✓</span>
-        <span>{t('about.features.4')}</span>
-      </li>
-      <li class="flex items-start gap-2">
-        <span class="text-purple-500 mt-1">✓</span>
-        <span>{t('about.features.5')}</span>
-      </li>
-      <li class="flex items-start gap-2">
-        <span class="text-purple-500 mt-1">✓</span>
-        <span>{t('about.features.6')}</span>
-      </li>
-    </ul>
-  </section>
-  
-  <section class="mb-8">
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">{t('about.algorithm.title')}</h2>
-    <p class="text-gray-600 mb-4">{t('about.algorithm.intro')}</p>
-    <div class="bg-gray-50 rounded-lg p-4 space-y-3 font-mono text-sm text-gray-700">
-      <p>{t('about.algorithm.equalPI')}</p>
-      <p>{t('about.algorithm.equalP')}</p>
-      <p>{t('about.algorithm.prepayment')}</p>
-    </div>
-  </section>
-  
-  <section>
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">{t('about.disclaimer.title')}</h2>
-    <p class="text-gray-600">{t('about.disclaimer.content')}</p>
-  </section>
-</PageLayout>
+<Layout title={t('about.title')} description={t('about.intro')} variant="page">
+	<Fragment slot="hero">
+		<div class="text-center">
+			<h1 class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">{t('about.title')}</h1>
+			<p class="text-sm text-gray-400 max-w-lg mx-auto">{t('about.intro')}</p>
+		</div>
+	</Fragment>
+
+	<section class="mb-8">
+		<h2 class="text-lg font-semibold text-gray-900 mb-4">{t('about.features.title')}</h2>
+		<ul class="space-y-2.5 text-gray-600">
+			<li class="flex items-start gap-2.5">
+				<svg class="w-4 h-4 mt-0.5 shrink-0 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+				<span>{t('about.features.1')}</span>
+			</li>
+			<li class="flex items-start gap-2.5">
+				<svg class="w-4 h-4 mt-0.5 shrink-0 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+				<span>{t('about.features.2')}</span>
+			</li>
+			<li class="flex items-start gap-2.5">
+				<svg class="w-4 h-4 mt-0.5 shrink-0 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+				<span>{t('about.features.3')}</span>
+			</li>
+			<li class="flex items-start gap-2.5">
+				<svg class="w-4 h-4 mt-0.5 shrink-0 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+				<span>{t('about.features.4')}</span>
+			</li>
+			<li class="flex items-start gap-2.5">
+				<svg class="w-4 h-4 mt-0.5 shrink-0 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+				<span>{t('about.features.5')}</span>
+			</li>
+			<li class="flex items-start gap-2.5">
+				<svg class="w-4 h-4 mt-0.5 shrink-0 text-accent-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+				<span>{t('about.features.6')}</span>
+			</li>
+		</ul>
+	</section>
+
+	<section class="mb-8">
+		<h2 class="text-lg font-semibold text-gray-900 mb-4">{t('about.algorithm.title')}</h2>
+		<p class="text-gray-600 mb-4">{t('about.algorithm.intro')}</p>
+		<div class="bg-gray-50/80 rounded-lg p-4 space-y-3 font-mono text-sm text-gray-700">
+			<p>{t('about.algorithm.equalPI')}</p>
+			<p>{t('about.algorithm.equalP')}</p>
+			<p>{t('about.algorithm.prepayment')}</p>
+		</div>
+	</section>
+
+	<section>
+		<h2 class="text-lg font-semibold text-gray-900 mb-4">{t('about.disclaimer.title')}</h2>
+		<p class="text-gray-600">{t('about.disclaimer.content')}</p>
+	</section>
+</Layout>

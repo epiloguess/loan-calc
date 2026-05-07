@@ -1,7 +1,7 @@
 <script setup lang="ts">
 interface Props {
-  variant?: 'default' | 'primary' | 'success' | 'warning'
-  padding?: 'sm' | 'md' | 'lg'
+  variant?: 'default' | 'primary' | 'success' | 'warning' | 'info' | 'subtle'
+  padding?: 'sm' | 'md' | 'lg' | 'none'
   hoverable?: boolean
   class?: string
 }
@@ -14,25 +14,28 @@ const props = withDefaults(defineProps<Props>(), {
 
 const variantClasses = {
   default: 'bg-white',
-  primary: 'bg-gradient-to-br from-indigo-50 to-indigo-100',
-  success: 'bg-gradient-to-br from-green-50 to-green-100',
-  warning: 'bg-gradient-to-br from-orange-50 to-orange-100',
+  primary: 'bg-brand-50 border border-brand-100',
+  success: 'bg-accent-50 border-l-[3px] border-l-accent-500',
+  warning: 'bg-amber-50 border-l-[3px] border-l-amber-500',
+  info: 'bg-sky-50 border-l-[3px] border-l-sky-500',
+  subtle: 'bg-gray-50',
 }
 
 const paddingClasses = {
+  none: '',
   sm: 'p-3',
-  md: 'p-5',
+  md: 'p-4',
   lg: 'p-6',
 }
 </script>
 
 <template>
   <div
-    class="rounded-2xl"
+    class="rounded-xl"
     :class="[
       variantClasses[variant],
       paddingClasses[padding],
-      { 'transition-transform hover:-translate-y-1': hoverable },
+      { 'transition-shadow hover:shadow-md': hoverable },
       props.class,
     ]"
   >

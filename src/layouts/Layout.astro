@@ -3,6 +3,14 @@ import '../styles/global.css';
 import LanguagePicker from '../components/LanguagePicker.vue';
 import { useTranslations } from '../i18n/utils';
 
+interface Props {
+  title?: string;
+  description?: string;
+  variant?: 'full' | 'page';
+}
+
+const { title: pageTitle, description: pageDescription, variant = 'full' } = Astro.props;
+
 const lang = (Astro.currentLocale as 'zh' | 'en') || 'zh';
 const t = useTranslations(lang);
 
@@ -12,6 +20,47 @@ const langMap = {
 };
 
 const currentYear = new Date().getFullYear();
+
+const siteUrl = 'https://loan.jokerscript.com';
+const currentPath = Astro.url.pathname;
+const fullUrl = `${siteUrl}${currentPath}`;
+
+const titleSuffix = t('meta.siteName');
+const resolvedTitle = pageTitle ? `${pageTitle} - ${titleSuffix}` : t('meta.title');
+
+function getAlternateUrl(locale: string): string {
+  const path = currentPath;
+  if (locale === 'zh') {
+    const clean = path.replace(/^\/en/, '');
+    return `${siteUrl}${clean === '' ? '/' : clean}`;
+  } else {
+    if (path.startsWith('/en')) return `${siteUrl}${path}`;
+    return `${siteUrl}/en${path === '/' ? '' : path}`;
+  }
+}
+
+const navLinks = [
+  { href: lang === 'en' ? '/en/calculator' : '/calculator', label: t('footer.home') },
+  { href: lang === 'en' ? '/en/about' : '/about', label: t('footer.about') },
+  { href: lang === 'en' ? '/en/privacy' : '/privacy', label: t('footer.privacy') },
+  { href: lang === 'en' ? '/en/terms' : '/terms', label: t('footer.terms') },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": t('meta.title'),
+  "description": pageDescription || t('meta.description'),
+  "url": siteUrl,
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "inLanguage": [langMap.zh, langMap.en],
+};
 ---
 
 <!doctype html>
@@ -21,52 +70,89 @@ const currentYear = new Date().getFullYear();
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		
-		<!-- SEO Meta Tags -->
-		<meta name="description" content={t('meta.description')} />
+		<meta name="theme-color" content="#4c1d95" />
+
+		<title>{resolvedTitle}</title>
+		<meta name="description" content={pageDescription || t('meta.description')} />
 		<meta name="keywords" content={t('meta.keywords')} />
 		<meta name="author" content="loan.jokerscript.com" />
 		<meta name="robots" content="index, follow" />
-		
-		<!-- Open Graph / Facebook -->
+		<meta name="format-detection" content="telephone=no" />
+
+		<link rel="canonical" href={fullUrl} />
+
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://loan.jokerscript.com/" />
-		<meta property="og:title" content={t('meta.title')} />
-		<meta property="og:description" content={t('meta.description')} />
+		<meta property="og:url" content={fullUrl} />
+		<meta property="og:title" content={resolvedTitle} />
+		<meta property="og:description" content={pageDescription || t('meta.description')} />
 		<meta property="og:site_name" content={t('meta.siteName')} />
-		
-		<!-- Twitter -->
+		<meta property="og:image" content={`${siteUrl}/og.png`} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+
 		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content="https://loan.jokerscript.com/" />
-		<meta property="twitter:title" content={t('meta.title')} />
-		<meta property="twitter:description" content={t('meta.description')} />
-		
-		<!-- Canonical URL -->
-		<link rel="canonical" href="https://loan.jokerscript.com/" />
-		
-		<title>{t('meta.title')}</title>
+		<meta property="twitter:url" content={fullUrl} />
+		<meta property="twitter:title" content={resolvedTitle} />
+		<meta property="twitter:description" content={pageDescription || t('meta.description')} />
+		<meta property="twitter:image" content={`${siteUrl}/og.png`} />
+
+		<link rel="alternate" hreflang="zh-CN" href={getAlternateUrl('zh')} />
+		<link rel="alternate" hreflang="en" href={getAlternateUrl('en')} />
+		<link rel="alternate" hreflang="x-default" href={getAlternateUrl('zh')} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</head>
-	<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-800 via-purple-900 to-slate-800">
-		<div class="p-6 sm:p-10 flex-1">
-			<slot />
-			<!-- Footer -->
-			<footer class="border-t border-white/10 pt-4 mt-6">
-				<div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-gray-300">
-					<div class="flex flex-wrap justify-center sm:justify-start gap-4">
-						<a href="/" class="hover:text-white transition-colors font-semibold">{t('footer.home')}</a>
-						<a href={lang === 'en' ? '/en/about' : '/about'} class="hover:text-white transition-colors">{t('footer.about')}</a>
-						<a href={lang === 'en' ? '/en/privacy' : '/privacy'} class="hover:text-white transition-colors">{t('footer.privacy')}</a>
-						<a href={lang === 'en' ? '/en/terms' : '/terms'} class="hover:text-white transition-colors">{t('footer.terms')}</a>
-					</div>
-					<div class="text-center sm:text-right">
-						<p>&copy; {currentYear} loan.jokerscript.com. {t('footer.rights')}</p>
-						<p class="text-xs mt-1">{t('footer.disclaimer')}</p>
+	<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900">
+		<header class="sticky top-0 z-50 glass-dark border-b border-white/5">
+			<nav class="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 sm:px-6 py-3">
+				<a href={lang === 'en' ? '/en' : '/'} class="flex items-center gap-2 text-white font-bold text-sm tracking-tight">
+					<svg class="w-5 h-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+					</svg>
+					<span class="hidden sm:inline">{t('meta.title')}</span>
+				</a>
+				<div class="flex items-center gap-1">
+					{navLinks.map(link => (
+						<a
+							href={link.href}
+							class:list={[
+								'px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors',
+								link.href === '/' ? currentPath === '/' : currentPath === link.href || currentPath.startsWith(link.href)
+									? 'bg-white/15 text-white'
+									: 'text-gray-400 hover:text-white hover:bg-white/5',
+							]}
+						>
+							{link.label}
+						</a>
+					))}
+					<div class="ml-2 border-l border-white/10 pl-2">
+						<LanguagePicker client:only="vue" />
 					</div>
 				</div>
-			</footer>
+			</nav>
+		</header>
+
+		<div class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+			{variant === 'page' ? (
+				<div class="mb-8">
+					<slot name="hero" />
+				</div>
+			) : null}
+
+			{variant === 'page' ? (
+				<div class="glass rounded-2xl p-5 sm:p-8 shadow-xl">
+					<slot />
+				</div>
+			) : (
+				<slot />
+			)}
 		</div>
-		<div class="fixed bottom-4 right-4 z-50">
-			<LanguagePicker client:only="vue" />
-		</div>
+
+		<footer class="border-t border-white/5 mt-auto">
+			<div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+				<p>&copy; {currentYear} loan.jokerscript.com. {t('footer.rights')}</p>
+				<p>{t('footer.disclaimer')}</p>
+			</div>
+		</footer>
 	</body>
 </html>

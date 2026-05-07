@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onErrorCaptured } from 'vue'
+import { ref, onMounted, onUnmounted, onErrorCaptured } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -14,10 +14,16 @@ onErrorCaptured((err) => {
   return false
 })
 
+function handleUnhandledRejection(event: PromiseRejectionEvent) {
+  console.error('Unhandled promise rejection:', event.reason)
+}
+
 onMounted(() => {
-  window.addEventListener('unhandledrejection', (event) => {
-    console.error('Unhandled promise rejection:', event.reason)
-  })
+  window.addEventListener('unhandledrejection', handleUnhandledRejection)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('unhandledrejection', handleUnhandledRejection)
 })
 
 function reload() {

@@ -575,7 +575,15 @@ export function calculateLoan(params: LoanParams): CalcResult | null {
 /**
  * 格式化金额（人民币元）
  */
-export function formatCurrency(value: number): string {
+export function formatCurrency(value: number, locale: 'zh' | 'en' = 'zh'): string {
+  if (locale === 'en') {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'CNY',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(value)
+  }
   return new Intl.NumberFormat('zh-CN', {
     style: 'currency',
     currency: 'CNY',

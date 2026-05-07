@@ -1,54 +1,42 @@
 ---
-import PageLayout from '../layouts/PageLayout.astro';
+import Layout from '../layouts/Layout.astro';
 import { useTranslations } from '../i18n/utils';
 
 const lang = (Astro.currentLocale as 'zh' | 'en') || 'zh';
 const t = useTranslations(lang);
 ---
 
-<PageLayout>
-  <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">隐私政策</h1>
-  
-  <div class="prose prose-gray max-w-none">
-    <p class="text-gray-500 text-sm mb-6">最后更新日期：2026 年 2 月 26 日</p>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">1. 信息收集</h2>
-      <p class="text-gray-600 mb-3">
-        本计算器<strong>不收集、存储或传输</strong>您的任何个人信息。所有计算都在您的浏览器本地完成，数据不会发送到任何服务器。
-      </p>
-      <p class="text-gray-600">
-        我们使用 URL 参数保存您的计算设置，方便您分享和返回。这些数据仅存储在您的浏览器地址栏中。
-      </p>
-    </section>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">2. Cookie 使用</h2>
-      <p class="text-gray-600">
-        本网站不使用 Cookie 或任何跟踪技术。
-      </p>
-    </section>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">3. 第三方服务</h2>
-      <p class="text-gray-600">
-        本网站部署在 Cloudflare Workers 上，Cloudflare 可能会根据其隐私政策收集某些技术数据。详情请参阅 
-        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="text-purple-600 hover:underline">Cloudflare 隐私政策</a>。
-      </p>
-    </section>
-    
-    <section class="mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">4. 数据安全</h2>
-      <p class="text-gray-600">
-        由于所有计算都在您的设备本地完成，您的数据始终保持安全，不会被传输或存储。
-      </p>
-    </section>
-    
-    <section>
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">5. 隐私政策更新</h2>
-      <p class="text-gray-600">
-        我们可能会不时更新本隐私政策。任何更改都将发布在此页面上。
-      </p>
-    </section>
-  </div>
-</PageLayout>
+<Layout title={t('privacy.title')} description="隐私政策 - loan.jokerscript.com" variant="page">
+	<Fragment slot="hero">
+		<div class="text-center">
+			<h1 class="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">{t('privacy.title')}</h1>
+			<p class="text-xs text-gray-500">{t('privacy.lastUpdated')}</p>
+		</div>
+	</Fragment>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('privacy.infoCollection.title')}</h2>
+		<p class="text-gray-600 mb-3 text-sm" set:html={t('privacy.infoCollection.content1')}></p>
+		<p class="text-gray-600 text-sm">{t('privacy.infoCollection.content2')}</p>
+	</section>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('privacy.cookies.title')}</h2>
+		<p class="text-gray-600 text-sm">{t('privacy.cookies.content')}</p>
+	</section>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('privacy.thirdParty.title')}</h2>
+		<p class="text-gray-600 text-sm" set:html={t('privacy.thirdParty.content')}></p>
+	</section>
+
+	<section class="mb-6">
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('privacy.security.title')}</h2>
+		<p class="text-gray-600 text-sm">{t('privacy.security.content')}</p>
+	</section>
+
+	<section>
+		<h2 class="text-base font-semibold text-gray-900 mb-3">{t('privacy.changes.title')}</h2>
+		<p class="text-gray-600 text-sm">{t('privacy.changes.content')}</p>
+	</section>
+</Layout>
