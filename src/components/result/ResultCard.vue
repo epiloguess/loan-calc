@@ -22,13 +22,13 @@ const borderColors: Record<string, string> = {
 
 <template>
   <div
-    class="rounded-xl border border-gray-100/80 border-t-2 bg-white/60 backdrop-blur-sm px-4 py-3.5"
+    class="rounded-lg border border-gray-200 border-t-2 bg-white px-4 py-3.5"
     :class="borderColors[variant]"
   >
-    <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1">{{ label }}</div>
+    <div class="text-xs font-medium text-gray-500 mb-1">{{ label }}</div>
     <div
       class="text-xl font-bold tabular-nums"
-      :class="highlight ? 'bg-gradient-to-r from-brand-500 to-brand-700 bg-clip-text text-transparent' : 'text-gray-900'"
+      :class="highlight ? 'text-brand-700' : 'text-gray-900'"
     >
       <slot name="value">{{ value }}</slot>
     </div>

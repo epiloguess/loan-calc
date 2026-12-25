@@ -47,7 +47,7 @@ const currentLang = computed({
 
 <template>
   <div class="inline-flex items-center">
-    <select v-model="currentLang" aria-label="Select Language" class="px-3 py-1.5 rounded-lg border border-white/20 bg-white/90 text-gray-900 text-sm font-medium cursor-pointer hover:bg-white transition-colors">
+    <select v-model="currentLang" aria-label="Select Language" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-900 text-sm font-medium cursor-pointer hover:bg-gray-50 transition-colors">
       <option v-for="(name, code) in languages" :key="code" :value="code">
         {{ name }}
       </option>

@@ -95,11 +95,11 @@ function formatWarnings(warnings: string[]): string[] {
 
 <template>
   <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-4 sm:gap-5">
-      <aside class="glass rounded-2xl p-5 sm:p-6 shadow-xl lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto ring-1 ring-white/40">
+      <aside class="bg-white border border-gray-200 rounded-lg p-5 sm:p-6 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto">
         <h1 class="text-lg font-bold text-gray-900 mb-5">{{ t('calculator.title') }}</h1>
 
         <section class="mb-5">
-          <h2 class="text-xs font-semibold text-gray-700 uppercase tracking-wider mb-3">{{ t('loan.info.title') }}</h2>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3">{{ t('loan.info.title') }}</h2>
           <div class="grid grid-cols-2 gap-3">
             <div class="flex flex-col gap-1.5 col-span-2">
               <label class="text-xs text-gray-700 font-medium">{{ t('loan.amount') }}</label>
@@ -116,7 +116,7 @@ function formatWarnings(warnings: string[]): string[] {
               </Select>
             </div>
           </div>
-          <div class="mt-3 bg-accent-50/80 border-l-[3px] border-l-accent-500 rounded-r-lg px-3 py-2.5 text-sm">
+          <div class="mt-3 bg-accent-50 border-l-[3px] border-l-accent-500 rounded-r-lg px-3 py-2.5 text-sm">
             <span v-if="repaymentMethod === RepaymentMethod.EqualPrincipalInterest">
               {{ t('loan.monthlyPayment') }}：<strong class="text-accent-700">{{ fc(monthlyPaymentEqualPI) }}</strong>
             </span>
@@ -127,11 +127,11 @@ function formatWarnings(warnings: string[]): string[] {
           </div>
         </section>
 
-        <hr class="border-gray-200/50 mb-5" />
+        <hr class="border-gray-200 mb-5" />
 
         <section>
           <div class="flex justify-between items-center mb-3">
-            <h2 class="text-xs font-semibold text-gray-600 uppercase tracking-wider">{{ t('prepayment.title') }}</h2>
+            <h2 class="text-sm font-semibold text-gray-900">{{ t('prepayment.title') }}</h2>
             <label class="flex items-center gap-2 cursor-pointer select-none">
               <span class="text-xs text-gray-600">{{ t('prepayment.enable') }}</span>
               <button
@@ -152,7 +152,7 @@ function formatWarnings(warnings: string[]): string[] {
 
           <Transition name="slide">
             <div v-if="enablePrepayment">
-              <div class="bg-gray-50/80 rounded-lg p-3 space-y-3">
+              <div class="bg-gray-50 rounded-lg p-3 space-y-3">
                 <div class="flex gap-3">
                   <InputField :label="t('prepayment.firstMonth')" v-model="prepaymentPlan.firstMonth" :min="1" :max="totalMonths" :placeholder="t('prepayment.placeholder.month')" />
                   <InputField :label="t('prepayment.interval')" v-model="prepaymentPlan.interval" :min="0" :max="totalMonths" :placeholder="t('prepayment.placeholder.interval')" />
@@ -169,7 +169,7 @@ function formatWarnings(warnings: string[]): string[] {
                   </Select>
                   <span class="text-xs text-gray-500">{{ t('prepayment.timing.hint') }}</span>
                 </div>
-                <div v-if="prepaymentPlan.amount > 0 && prepaymentPlan.firstMonth > 0" class="bg-brand-50/80 border-l-[3px] border-l-brand-500 rounded-r-lg px-3 py-2 text-xs text-brand-700">
+                <div v-if="prepaymentPlan.amount > 0 && prepaymentPlan.firstMonth > 0" class="bg-brand-50 border-l-[3px] border-l-brand-500 rounded-r-lg px-3 py-2 text-xs text-brand-700">
                   <span class="font-semibold">{{ t('prepayment.summary') }}</span>
                   {{ t('prepayment.summary.start') }} {{ prepaymentPlan.firstMonth }} {{ t('prepayment.summary.period') }}
                   <span v-if="prepaymentPlan.interval > 0">{{ t('prepayment.summary.every') }} {{ prepaymentPlan.interval }} {{ t('prepayment.summary.interval') }}</span>
@@ -190,16 +190,16 @@ function formatWarnings(warnings: string[]): string[] {
             </div>
           </Transition>
 
-          <div v-if="!enablePrepayment" class="bg-gray-50/80 border-l-[3px] border-l-gray-300 rounded-r-lg px-3 py-2.5 text-sm text-gray-600">
+          <div v-if="!enablePrepayment" class="bg-gray-50 border-l-[3px] border-l-gray-300 rounded-r-lg px-3 py-2.5 text-sm text-gray-600">
             {{ t('prepayment.disabled') }}
           </div>
         </section>
       </aside>
 
-      <main class="glass rounded-2xl p-5 sm:p-6 shadow-xl ring-1 ring-white/40">
+      <main class="bg-white border border-gray-200 rounded-lg p-5 sm:p-6">
         <div v-if="result">
           <div class="flex items-center justify-between mb-5">
-            <h2 class="text-xs font-semibold text-gray-600 uppercase tracking-wider">{{ t('result.title') }}</h2>
+            <h2 class="text-sm font-semibold text-gray-900">{{ t('result.title') }}</h2>
             <div class="relative share-menu-container">
               <button @click="showShareMenu = !showShareMenu" class="p-1.5 hover:bg-gray-100 rounded-lg transition-colors" :title="t('share.title')">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
